@@ -1,24 +1,21 @@
 ---
-import { Image } from 'astro:assets';
-import instagram from '../data/instagram.json';
+/* O grid vem do widget de Instagram do Norteia (app.femo.com.br). Ele busca
+   o feed no navegador e renderiza dentro de um Shadow DOM, então o estilo dele
+   não interfere no do site e vice-versa.
 
-/* As imagens vêm de scripts/sync-instagram.mjs com nomes definidos em tempo
-   de build, então não há import estático possível. O glob resolve cada arquivo
-   para o pipeline de imagens do Astro, que gera as variantes WebP do srcset. */
-const images = import.meta.glob<ImageMetadata>(
-  '../assets/instagram/*.{jpg,png,webp}',
-  { eager: true, import: 'default' },
-);
+   Antes o grid era gerado no build por scripts/sync-instagram.mjs com um token
+   de 60 dias. Quando o token venceu, em novembro de 2026, o build passou a
+   falhar e o site ficou um mês sem poder publicar. Com o widget, o Instagram
+   deixa de participar do build.
 
-const resolveImage = (fileName: string) => images[`../assets/instagram/${fileName}`];
+   O conteúdo dentro do container é o fallback: o widget anexa um Shadow DOM ao
+   container e, a partir daí, esse conteúdo deixa de ser exibido. Se o script
+   não carregar, o visitante ainda tem o link para o perfil.
 
-const { profile } = instagram;
-const profileUrl = `https://www.instagram.com/${profile.username}/`;
-const avatar = resolveImage(profile.avatar);
-
-/* Uma publicação sem imagem no disco significa sincronização interrompida.
-   Descartar o item é melhor que quebrar o build ou renderizar um vazio. */
-const posts = instagram.posts.filter((post) => resolveImage(post.image));
+   Domínios liberados na CSP (public/_headers): app.femo.com.br em script-src
+   e style-src, *.cdninstagram.com e *.fbcdn.net em img-src. O feed é uma Edge
+   Function do Supabase, coberta por *.supabase.co em connect-src. */
+const profileUrl = 'https://www.instagram.com/novabelluno/';
 ---
 
 <section class="instagram-widget" aria-labelledby="instagram-title">
@@ -40,54 +37,23 @@ const posts = instagram.posts.filter((post) => resolveImage(post.image));
       </p>
     </header>
 
-    <div class="ig-card">
-      <header class="ig-card__header">
-        <a class="ig-card__identity" href={profileUrl} target="_blank" rel="noopener">
-          <span class="ig-card__avatar">
-            {avatar && (
-              <Image src={avatar} width={160} height={160} format="webp"
-                     loading="lazy" decoding="async"
-                     alt={`Foto de perfil da Nova Belluno no Instagram`} />
-            )}
-          </span>
-          <span class="ig-card__identity-text">
-            <strong class="ig-card__handle">@{profile.username}</strong>
-            <span class="ig-card__name">{profile.name}</span>
-          </span>
-        </a>
-
-        <p class="ig-card__official">Perfil oficial</p>
-
-        <a class="ig-card__follow action-button action-button--whatsapp"
-           href={profileUrl} target="_blank" rel="noopener"
-           aria-label="Seguir a Nova Belluno no Instagram (abre em nova aba)">
-          <span class="action-button__label">Seguir</span>
-          <span class="action-button__hover" aria-hidden="true">
-            <span>Seguir</span>
-            <svg class="action-button__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </span>
-          <span class="action-button__fill" aria-hidden="true"></span>
-        </a>
-      </header>
-
-      <ul class="ig-card__grid">
-        {posts.map((post) => (
-          <li>
-            <a class="ig-post" href={post.permalink} target="_blank" rel="noopener">
-              <Image src={resolveImage(post.image)!} widths={[400, 640, 960]}
-                     sizes="(min-width: 760px) 33vw, 50vw" format="webp"
-                     loading="lazy" decoding="async" alt={post.alt} />
-              {post.mediaType === 'VIDEO' && (
-                <span class="ig-post__type" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-              )}
-              <span class="ig-post__veil" aria-hidden="true"></span>
-              <span class="ig-post__sr">Ver publicação no Instagram</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    <div
+      class="instagram-widget__feed"
+      data-norteia-instagram="868451f5-4347-4698-b7d9-61cafd1e03a9"
+      data-feed="https://cdalntmqromwpnurdnle.supabase.co/functions/v1/instagram-widget-feed"
+      data-handle="novabelluno"
+      data-name="Nova Belluno"
+      data-theme="light"
+      data-accent="#133b79"
+      data-columns="3"
+      data-spacing="tight"
+      data-ratio="square"
+    >
+      <a class="instagram-widget__fallback" href={profileUrl} target="_blank" rel="noopener">
+        Ver as publicações de @novabelluno no Instagram
+      </a>
     </div>
   </div>
 </section>
+
+<script is:inline async src="https://app.femo.com.br/widgets/instagram-v1.js"></script>

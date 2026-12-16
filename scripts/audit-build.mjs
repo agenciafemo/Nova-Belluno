@@ -107,7 +107,7 @@ for (const sitemapFile of files.filter((file) => /sitemap.*\.xml$/i.test(file)))
      /servicos/enfermagem/, /servicos/nutricao/ etc., que contêm essa string. */
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1].trim());
   for (const forbidden of ['/admin/', '/404/', '/servicos/']) {
-    const url = `https://novabelluno.com.br${forbidden}`;
+    const url = `https://www.novabelluno.com.br${forbidden}`;
     if (locs.includes(url)) {
       errors.push(`${path.basename(sitemapFile)}: URL não indexável incluída (${forbidden}).`);
     }

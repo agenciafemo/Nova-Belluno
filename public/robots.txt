@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://novabelluno.com.br/sitemap-index.xml
+Sitemap: https://www.novabelluno.com.br/sitemap-index.xml

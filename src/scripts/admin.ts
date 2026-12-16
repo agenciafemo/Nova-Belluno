@@ -173,7 +173,7 @@ function updateEditorialPreview() {
   const input = readEditorialInput();
   const feedback = getEditorialFeedback(input);
   byId<HTMLElement>('seo-preview-title').textContent = feedback.title || 'Título do artigo';
-  byId<HTMLElement>('seo-preview-url').textContent = `https://novabelluno.com.br/blog/${slugInput.value || 'url-do-artigo'}/`;
+  byId<HTMLElement>('seo-preview-url').textContent = `https://www.novabelluno.com.br/blog/${slugInput.value || 'url-do-artigo'}/`;
   byId<HTMLElement>('seo-preview-description').textContent = feedback.description || 'A descrição SEO ou o resumo aparecerá aqui.';
   /* Só o que realmente impede salvar aparece aqui. As recomendações de SEO
      ficam na lista abaixo, com estado próprio, para que a pessoa distinga o

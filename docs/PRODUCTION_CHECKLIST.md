@@ -10,7 +10,7 @@
 
 ## SEO, respostas de IA e experiência de busca
 
-- Verificar `https://novabelluno.com.br` no Google Search Console e Bing Webmaster Tools.
+- Verificar `https://www.novabelluno.com.br` no Google Search Console e Bing Webmaster Tools.
 - Enviar `/sitemap-index.xml` e testar `/robots.txt`.
 - Manter os perfis do Google Business atualizados, com uma ficha por unidade e dados consistentes com a página de Contato.
 - Solicitar reindexação somente após o domínio de produção servir as URLs canônicas corretas.
@@ -38,7 +38,7 @@
 
 ## Instagram
 
-- As seis imagens atuais são recortes de publicações públicas do perfil oficial e cada card leva ao post de origem.
-- Atualizar manualmente as imagens e links quando a equipe desejar renovar a vitrine.
-- Para atualização automática, usar uma integração server-side com token armazenado como segredo; nunca expor o token no navegador.
-- Preservar textos alternativos que descrevam a imagem real, sem inventar pessoas, datas ou serviços.
+- O grid da home vem do widget de Instagram do Norteia (`app.femo.com.br`), carregado no navegador. Ele não participa do build.
+- A conta da Nova Belluno precisa estar autorizada no app do Norteia enquanto o app estiver em modo de desenvolvimento na Meta.
+- O componente fica em `src/components/InstagramGrid.astro`. Os domínios do widget estão liberados na CSP de `public/_headers`; ao trocar de widget ou de domínio, atualizar a CSP junto.
+- Se o widget não carregar, o container mostra um link para o perfil `@novabelluno`.

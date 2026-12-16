@@ -9,9 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "sync:blog": "node scripts/sync-blog.mjs",
-    "sync:instagram": "node scripts/sync-instagram.mjs",
-    "instagram:refresh": "node scripts/refresh-instagram-token.mjs",
-    "prebuild": "npm run sync:blog && npm run sync:instagram",
+    "prebuild": "npm run sync:blog",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
