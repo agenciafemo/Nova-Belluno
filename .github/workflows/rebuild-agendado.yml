@@ -1,10 +1,18 @@
 name: Rebuild agendado
 
-# O site é estático: uma publicação nova no Instagram só aparece depois de um
-# novo build. A Vercel não agenda builds de projetos estáticos por conta
-# própria, então o agendamento vive aqui e apenas aciona o deploy hook.
+# O site é estático: um artigo agendado no painel do blog só aparece depois
+# de um novo build posterior à data de publicação. O Cloudflare Pages não
+# agenda builds por conta própria, então o agendamento vive aqui e apenas
+# aciona o deploy hook. Cada build também consulta o Supabase, o que ajuda a
+# manter o projeto ativo no plano gratuito (o keep-alive principal fica em
+# ops/keep-alive-supabase, porque o GitHub desativa workflows agendados de
+# repositórios públicos após 60 dias sem commits).
 #
-# Requer o segredo VERCEL_DEPLOY_HOOK_URL no repositório.
+# Requer o segredo DEPLOY_HOOK_URL no repositório. Para criar: no Cloudflare,
+# Workers & Pages > nova-belluno > Settings > Builds > Deploy hooks, gerar um
+# hook para o branch main; no GitHub, Settings > Secrets and variables >
+# Actions, salvar a URL como DEPLOY_HOOK_URL. A URL dispara builds para quem a
+# tiver, então é tratada como segredo e nunca entra no repositório.
 
 on:
   schedule:
@@ -20,12 +28,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Acionar o deploy hook da Vercel
+      - name: Acionar o deploy hook do Cloudflare Pages
         env:
-          DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$DEPLOY_HOOK_URL" ]; then
-            echo "::error::Configure o segredo VERCEL_DEPLOY_HOOK_URL no repositório."
+            echo "::error::Configure o segredo DEPLOY_HOOK_URL no repositório."
             exit 1
           fi
 
@@ -33,5 +41,5 @@ jobs:
             --output response.txt --write-out '%{http_code}' \
             --request POST "$DEPLOY_HOOK_URL")
 
-          echo "Resposta da Vercel (HTTP $status):"
+          echo "Resposta do Cloudflare (HTTP $status):"
           cat response.txt

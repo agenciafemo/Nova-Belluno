@@ -37,7 +37,7 @@ const title = post.data.seoTitle ?? `${post.data.title} | Nova Belluno`;
 const description = post.data.seoDescription ?? post.data.description;
 const updatedAt = post.data.updatedAt ?? post.data.publishedAt;
 const wasUpdated = updatedAt.getTime() !== post.data.publishedAt.getTime();
-const siteUrl = Astro.site ?? new URL('https://novabelluno.com.br');
+const siteUrl = Astro.site ?? new URL('https://www.novabelluno.com.br');
 const canonicalUrl = post.data.canonicalUrl ?? new URL(canonicalPath, siteUrl).href;
 const imageUrl = new URL(post.data.coverImage, siteUrl).href;
 const jsonLd = {
@@ -61,15 +61,15 @@ const jsonLd = {
       author: {
         '@type': post.data.author === 'Equipe Nova Belluno' ? 'Organization' : 'Person',
         name: post.data.author,
-        ...(post.data.author === 'Equipe Nova Belluno' ? { url: 'https://novabelluno.com.br/' } : {}),
+        ...(post.data.author === 'Equipe Nova Belluno' ? { url: 'https://www.novabelluno.com.br/' } : {}),
       },
       publisher: {
         '@type': 'Organization',
-        '@id': 'https://novabelluno.com.br/#organization',
+        '@id': 'https://www.novabelluno.com.br/#organization',
         name: 'Nova Belluno',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://novabelluno.com.br/assets/img/LOGOAZUL.png',
+          url: 'https://www.novabelluno.com.br/assets/img/LOGOAZUL.png',
         },
       },
       articleSection: post.data.category,
@@ -77,11 +77,11 @@ const jsonLd = {
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': `https://novabelluno.com.br${canonicalPath}#breadcrumb`,
+      '@id': `https://www.novabelluno.com.br${canonicalPath}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://novabelluno.com.br/' },
-        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://novabelluno.com.br/blog/' },
-        { '@type': 'ListItem', position: 3, name: post.data.title, item: `https://novabelluno.com.br${canonicalPath}` },
+        { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://www.novabelluno.com.br/' },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.novabelluno.com.br/blog/' },
+        { '@type': 'ListItem', position: 3, name: post.data.title, item: `https://www.novabelluno.com.br${canonicalPath}` },
       ],
     },
   ],

@@ -10,6 +10,12 @@
       "source": "/webmail/:path*",
       "destination": "https://webmail.novabelluno.com.br",
       "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "novabelluno.com.br" }],
+      "destination": "https://www.novabelluno.com.br/:path*",
+      "permanent": true
     }
   ]
 }

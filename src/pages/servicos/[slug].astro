@@ -24,7 +24,7 @@ interface Props {
 const { service } = Astro.props;
 const relatedServices = getRelatedServices(service);
 const canonicalPath = `/servicos/${service.slug}/`;
-const canonicalUrl = `https://novabelluno.com.br${canonicalPath}`;
+const canonicalUrl = `https://www.novabelluno.com.br${canonicalPath}`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -36,7 +36,7 @@ const jsonLd = {
       description: service.metaDescription,
       primaryImageOfPage: {
         '@type': 'ImageObject',
-        url: `https://novabelluno.com.br${service.image}`,
+        url: `https://www.novabelluno.com.br${service.image}`,
         caption: service.imageAlt,
         width: service.imageWidth,
         height: service.imageHeight,
@@ -44,17 +44,17 @@ const jsonLd = {
       inLanguage: 'pt-BR',
       isPartOf: {
         '@type': 'WebSite',
-        '@id': 'https://novabelluno.com.br/#website',
+        '@id': 'https://www.novabelluno.com.br/#website',
         name: 'Nova Belluno',
-        url: 'https://novabelluno.com.br/',
+        url: 'https://www.novabelluno.com.br/',
       },
     },
     {
       '@type': 'BreadcrumbList',
       '@id': `${canonicalUrl}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://novabelluno.com.br/' },
-        { '@type': 'ListItem', position: 2, name: 'Serviços', item: 'https://novabelluno.com.br/#servicos' },
+        { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://www.novabelluno.com.br/' },
+        { '@type': 'ListItem', position: 2, name: 'Serviços', item: 'https://www.novabelluno.com.br/#servicos' },
         { '@type': 'ListItem', position: 3, name: service.title, item: canonicalUrl },
       ],
     },

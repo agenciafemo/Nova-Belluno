@@ -11,7 +11,7 @@ const xml = (value: string) => value
   .replaceAll("'", '&apos;');
 
 export const GET: APIRoute = async ({ site }) => {
-  const base = site ?? new URL('https://novabelluno.com.br');
+  const base = site ?? new URL('https://www.novabelluno.com.br');
   const posts = await getPublishedPosts();
   const items = posts.map((post) => {
     const url = new URL(`/blog/${getPostSlug(post)}/`, base).href;

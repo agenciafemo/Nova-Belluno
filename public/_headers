@@ -4,7 +4,7 @@
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.jotform.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.supabase.co https://www.jotform.com https://lh3.googleusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.jotform.com; frame-src https://www.google.com https://maps.google.com https://www.jotform.com https://form.jotform.com; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.jotform.com https://www.gstatic.com https://app.femo.com.br; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://app.femo.com.br; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co https://*.jotform.com https://lh3.googleusercontent.com https://image.mux.com https://img.litix.io https://*.cdninstagram.com https://*.fbcdn.net; media-src 'self' blob: https://*.mux.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.jotform.com https://*.mux.com https://*.litix.io; worker-src 'self' blob:; frame-src https://www.google.com https://maps.google.com https://www.jotform.com https://form.jotform.com; upgrade-insecure-requests
   Cache-Control: public, max-age=0, must-revalidate
 
 /_astro/*
@@ -25,8 +25,6 @@
 /assets/img/local/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-/assets/img/instagram/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /sitemap-*.xml
   Cache-Control: public, max-age=3600, must-revalidate

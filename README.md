@@ -84,7 +84,8 @@ O esquema declarativo, as políticas RLS, o bucket de mídia, o painel editorial
 - sitemap gerado no build
 - rota legada de Modalidades mantida para não perder links existentes
 
-O domínio de produção configurado é `https://novabelluno.com.br`.
+O domínio de produção configurado é `https://www.novabelluno.com.br`.
+O domínio raiz `novabelluno.com.br` redireciona para ele.
 
 ## Antes de publicar
 
