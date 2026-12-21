@@ -3,12 +3,12 @@
   "redirects": [
     {
       "source": "/webmail",
-      "destination": "https://webmail.novabelluno.com.br",
+      "destination": "https://webmail.novabelluno.com.br/webmail/",
       "permanent": false
     },
     {
       "source": "/webmail/:path*",
-      "destination": "https://webmail.novabelluno.com.br",
+      "destination": "https://webmail.novabelluno.com.br/webmail/",
       "permanent": false
     },
     {
