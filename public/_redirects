@@ -1,5 +1,7 @@
 # Redirecionamentos servidos pelo Cloudflare Pages.
 # Equivalem as regras que viviam no vercel.json enquanto o site estava na Vercel.
 # A equipe usava novabelluno.com.br/webmail; o webmail segue no servidor da InfoDataWeb.
-/webmail    https://webmail.novabelluno.com.br  307
-/webmail/*  https://webmail.novabelluno.com.br  307
+# O login do Roundcube fica em /webmail/: a raiz do subdomínio webmail cai no
+# WordPress antigo, que redireciona para o site (constatado em dez/2026).
+/webmail    https://webmail.novabelluno.com.br/webmail/  307
+/webmail/*  https://webmail.novabelluno.com.br/webmail/  307
